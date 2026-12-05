@@ -1,0 +1,14 @@
+{
+  "name": "graphql-devops-server",
+  "version": "1.0.0",
+  "description": "GraphQL API server for DevOps project",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "apollo-server": "^3.13.0",
+    "graphql": "^16.9.0",
+    "pg": "^8.13.1"
+  }
+}
