@@ -1,0 +1,29 @@
+name: GraphQL DevOps CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Verify project structure
+        run: |
+          test -f infrastructure/network-db.yaml
+          test -f backend/graphql-server/server.js
+          test -f backend/graphql-server/package.json
+          test -f backend/graphql-server/Dockerfile
+          test -f backend/lambdas/notify.js
+          test -f frontend/index.html
+          echo "All core project files verified!"
